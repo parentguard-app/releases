@@ -1,40 +1,47 @@
-# ParentGuard — wydania
+# ParentGuard — releases
 
-Publiczne instalatory agenta ParentGuard (kontrola rodzicielska). Kod źródłowy jest
-prywatny; to repozytorium zawiera wyłącznie wydania.
+Public installers for the ParentGuard agent (parental controls for children's computers
+and Android phones). The source code is private; this repository only hosts releases.
 
-Panel dla rodziców: **https://parentguard.app**
+Parent dashboard: **https://parentguard.app**
 
-## Pobieranie
+## Download
 
-Najnowsza wersja: **[Releases → Latest](../../releases/latest)**
+Latest version: **[Releases → Latest](../../releases/latest)**
 
-| System | Plik | Instalacja |
+| System | File | Install |
 |---|---|---|
-| Windows 10/11 | `ParentControl-Setup-<wersja>.exe` | uruchom jako administrator, podaj kod rodziny z panelu |
-| macOS | `ParentControl-<wersja>.pkg` | otwórz i zainstaluj, potem w Terminalu: `sudo /Library/ParentControl/bin/parent-control --register` |
-| Linux (Debian/Ubuntu) | `parent-control_<wersja>_amd64.deb` | `sudo apt install ./parent-control_<wersja>_amd64.deb`, potem `sudo parent-control --register` |
-| Linux (Fedora/RHEL) | `parent-control-<wersja>.x86_64.rpm` | `sudo dnf install ./parent-control-<wersja>.x86_64.rpm`, potem `sudo parent-control --register` |
-| Android 8+ | `parent-control-android.apk` | instrukcja w panelu (Ustawienia → Dodaj urządzenie) |
+| Windows 10/11 | `ParentControl-Setup-<version>.exe` | run as administrator and enter the family code from the dashboard |
+| macOS | `ParentControl-<version>.pkg` | open and install, then in Terminal: `sudo /Library/ParentControl/bin/parent-control --register` |
+| Linux (Debian/Ubuntu) | `parent-control_<version>_amd64.deb` | `sudo apt install ./parent-control_<version>_amd64.deb`, then `sudo parent-control --register` |
+| Linux (Fedora/RHEL) | `parent-control-<version>.x86_64.rpm` | `sudo dnf install ./parent-control-<version>.x86_64.rpm`, then `sudo parent-control --register` |
+| Android 8+ | `parent-control-android.apk` | see the dashboard (Settings → Add device) |
 
-Kod rodziny znajdziesz w panelu: **Ustawienia → Rejestracja komputera**. Kod jest ważny 7 dni.
+The family code is in the dashboard under **Settings → Computer registration**; it is valid
+for 7 days. After installation the agent updates itself from `https://parentguard.app/updates`,
+so you do not need to come back here.
 
-Po instalacji agent aktualizuje się sam z `https://parentguard.app/updates`; nie trzeba
-wracać do tej strony.
+## Verify
 
-## Weryfikacja
-
-- Binarki macOS są podpisane i notaryzowane przez Apple, instalator Windows — podpisany
-  Authenticode, APK — podpisany kluczem wydawcy.
-- Każde wydanie zawiera `checksums.sha256`:
+- macOS binaries are signed and notarized by Apple, the Windows installer is Authenticode-signed,
+  the APK is signed with the publisher key.
+- Every release includes `checksums.sha256`:
   ```bash
   shasum -a 256 -c checksums.sha256 --ignore-missing
   ```
-- `manifest.json` jest podpisany kluczem Ed25519 (`manifest.json.sig`); agent weryfikuje
-  ten podpis przed każdą aktualizacją.
+- `manifest.json` is signed with an Ed25519 key (`manifest.json.sig`); the agent verifies this
+  signature before every update.
 
-## Prywatność i bezpieczeństwo
+## Privacy and security
 
-- Co agent zbiera i co widzą rodzice: https://parentguard.app/prywatnosc
-- Informacja dla dziecka: https://parentguard.app/dla-dziecka
-- Zgłoszenia bezpieczeństwa: privacy@parentguard.app (prosimy nie zgłaszać ich publicznie)
+- What the agent collects and what parents see: https://parentguard.app/prywatnosc
+- Information for children: https://parentguard.app/dla-dziecka
+- Security reports: privacy@parentguard.app (please do not report them publicly)
+
+---
+
+### Po polsku
+
+Instalatory agenta ParentGuard. Pobierz plik dla swojego systemu z
+[najnowszego wydania](../../releases/latest), zainstaluj i podaj kod rodziny z panelu
+(Ustawienia → Rejestracja komputera). Agent aktualizuje się sam. Panel: https://parentguard.app
